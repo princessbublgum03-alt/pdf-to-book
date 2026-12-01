@@ -1,60 +1,49 @@
 <div align="center">
 
-# PDF to Book
-
-Turn PDFs into readable, structured books.
-
-A private, browser-based converter for Markdown and Word.
-
-[**Open the app →**](https://princessbublgum03-alt.github.io/pdf-to-book/)
+<img src="assets/readme-banner.svg" alt="PDF to Book — convert PDF pages into editable documents" width="100%" />
 
 <br />
 
-<sub>LOCAL PROCESSING · NO UPLOADS · NO ACCOUNT</sub>
+[![Open app](https://img.shields.io/badge/OPEN_APP-b85d4b?style=for-the-badge)](https://princessbublgum03-alt.github.io/pdf-to-book/)
+![Local processing](https://img.shields.io/badge/LOCAL_PROCESSING-536f79?style=for-the-badge)
+![Markdown and DOCX](https://img.shields.io/badge/MARKDOWN_%2B_DOCX-59636a?style=for-the-badge)
 
 </div>
 
 ---
 
-## Overview
+## What it does
 
-PDF to Book reconstructs the structure hidden inside PDF pages — turning scattered text, columns, tables, and scanned content into documents that are easier to read, edit, and share.
-
-Everything runs in your browser. Your files stay on your device.
+PDF to Book reconstructs the structure inside PDF pages and turns it into clean, editable Markdown or Word documents.
 
 ## Features
 
-- **Smart text extraction** — reading order, columns, paragraphs, and headings.
-- **OCR for scans** — recognize scanned pages in English and Russian.
-- **Table recovery** — detect bordered and borderless tables.
-- **Document cleanup** — remove recurring headers, footers, and page numbers.
-- **Structured output** — generate a cover section and linked table of contents.
-- **Two export formats** — download Markdown or formatted DOCX.
-- **Batch processing** — convert multiple PDFs in one session.
-- **Adaptive interface** — responsive layout with light and dark themes.
+| | |
+|---|---|
+| **Text & layout** | Rebuilds reading order, columns, paragraphs, and headings. |
+| **OCR** | Recognizes scanned pages in English and Russian. |
+| **Tables** | Detects bordered and borderless tables. |
+| **Cleanup** | Removes recurring headers, footers, and standalone page numbers. |
+| **Contents** | Creates a structured document with a linked table of contents. |
+| **Batch conversion** | Processes multiple PDF files in one session. |
 
-## How to use
+## Get started
 
 1. Open the [web app](https://princessbublgum03-alt.github.io/pdf-to-book/).
-2. Add one or more PDF files.
-3. Choose OCR settings if the documents contain scanned pages.
-4. Review the extracted content.
-5. Export as **Markdown** or **DOCX**.
+2. Add your PDF files.
+3. Enable OCR if the document contains scanned pages.
+4. Review the result and export as **Markdown** or **DOCX**.
 
 ## Privacy
 
-Processing happens locally in your browser. PDF files are not uploaded to a remote server, and no account is required.
+All processing happens in your browser. Your PDF files are not uploaded to a remote server, and no account is required.
 
 ## Notes
 
-OCR accuracy depends on scan quality and the selected languages. Large or high-resolution scans may take longer to process.
-
----
+OCR quality depends on scan clarity and selected languages. Complex layouts may need a quick manual review.
 
 <div align="center">
 
-[**Launch PDF to Book →**](https://princessbublgum03-alt.github.io/pdf-to-book/)
-
-<sub>Made for turning pages into something readable.</sub>
+[**Open PDF to Book →**](https://princessbublgum03-alt.github.io/pdf-to-book/)
 
 </div>
