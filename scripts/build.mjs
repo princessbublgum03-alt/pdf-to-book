@@ -11,7 +11,15 @@ export async function buildStaticSite({
   outDir = path.join(DEFAULT_ROOT, 'dist'),
 } = {}) {
   const sourceHtmlPath = path.join(rootDir, 'index.html');
-  const html = await fs.readFile(sourceHtmlPath, 'utf8');
+  const themePath = path.join(rootDir, 'gothic-wonderland.css');
+  const [sourceHtml, theme] = await Promise.all([
+    fs.readFile(sourceHtmlPath, 'utf8'),
+    fs.readFile(themePath, 'utf8'),
+  ]);
+  const html = sourceHtml.replace(
+    '</head>',
+    `<style id="gothic-wonderland-theme">\n${theme}\n</style>\n</head>`,
+  );
 
   await fs.rm(outDir, { recursive: true, force: true });
   await fs.mkdir(outDir, { recursive: true });
@@ -38,6 +46,6 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
   const result = await buildStaticSite();
   console.log(
-    `Static web build complete -> ${result.outDir} (${result.files.join(', ')}, ${result.bytes} bytes)`
+    `Static web build complete -> ${result.outDir} (${result.files.join(', ')}, ${result.bytes} bytes)`,
   );
 }
