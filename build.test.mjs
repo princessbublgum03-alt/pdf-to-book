@@ -43,5 +43,8 @@ test('mobile processing keeps PDF operator lists out of the sample cache and cap
   assert.match(html, /sampleCache\.set\(n,\{content\}\)/);
   assert.match(html, /pixelBudget=mobile\?1100000:2000000/);
   assert.match(html, /finally\{canvas\.width=0;canvas\.height=0;\}/);
+  assert.match(html, /finally\{[\s\S]*sampleCache\.clear\(\)/);
+  assert.match(html, /await ocrWorker\.terminate\(\)/);
+  assert.match(html, /await pdf\.destroy\(\)/);
   assert.match(html, /prefers-reduced-motion:reduce/);
 });
