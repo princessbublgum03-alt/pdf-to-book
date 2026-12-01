@@ -63,3 +63,10 @@ test('mixed image and text pages merge OCR geometry instead of appending OCR tex
   assert.match(html, /const items=baseItems\.concat\(ocrItems\),lines=groupLines\(items\)/);
   assert.doesNotMatch(html, /md=\[md,ocrText\.split/);
 });
+
+test('reading order keeps independently detected columns separate when one region contains a table', async () => {
+  const html = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /return regions\.flatMap\(region=>\{/);
+  assert.match(html, /const containsTable=detectBorderlessRuns\(ordered\)\.length>0/);
+  assert.doesNotMatch(html, /const all=regions\.flat\(\),tabular=/);
+});
