@@ -580,9 +580,13 @@ async function analyzeFile(file,onProgress=()=>{}){
   const start=performance.now();
   const ocrEnabled=$("#ocrEnabled")?.checked!==false;
   const ocrLanguage=$("#ocrLanguage")?.value||"rus+eng";
-  let ocrWorker=null;onProgress(1,`Чтение ${file.name}`);await yieldToUI();const data=new Uint8Array(await file.arrayBuffer());
-  const loading=pdfjsLib.getDocument({data,disableAutoFetch:true,disableStream:true});
-  const pdf=await loading.promise,total=pdf.numPages,sample=chooseSample(total,8),sampleResults=[],sampleCache=new Map();
+  let ocrWorker=null,pdf=null,loading=null;
+  const sampleCache=new Map();
+  try{
+  onProgress(1,`Чтение ${file.name}`);await yieldToUI();const data=new Uint8Array(await file.arrayBuffer());
+  loading=pdfjsLib.getDocument({data,disableAutoFetch:true,disableStream:true});
+  pdf=await loading.promise;
+  const total=pdf.numPages,sample=chooseSample(total,8),sampleResults=[];
   for(let si=0;si<sample.length;si++){
     const n=sample[si];onProgress(3+Math.round((si/sample.length)*7),`Быстрая проверка страниц · ${si+1}/${sample.length}`);await yieldToUI();
     const page=await pdf.getPage(n),ops=await page.getOperatorList(),content=await page.getTextContent();
@@ -621,10 +625,13 @@ async function analyzeFile(file,onProgress=()=>{}){
   const rawMarkdown=markdownParts.join("\n\n---\n\n");
   const book=buildBookStructure(rawMarkdown,{title:metadata.title||file.name.replace(/\.pdf$/i,""),author:metadata.author||""});
   const markdown=book.markdown;
-  if(ocrWorker)await ocrWorker.terminate();
-  sampleCache.clear();
-  await pdf.destroy();
   return {id:crypto.randomUUID(),name:file.name,size:file.size,pages,elapsed,kind,kindLabel:labels[kind],markdown,detection,counts,tables,headingCount:book.headingCount,title:book.title};
+  }finally{
+    sampleCache.clear();
+    if(ocrWorker){try{await ocrWorker.terminate()}catch(err){console.warn("Не удалось остановить OCR-worker",err)}}
+    if(pdf){try{await pdf.destroy()}catch(err){console.warn("Не удалось освободить PDF-документ",err)}}
+    else if(loading){try{await loading.destroy()}catch(err){console.warn("Не удалось отменить загрузку PDF",err)}}
+  }
 }
 async function processFiles(files){
   const pdfs=[...files].filter(f=>f.type==="application/pdf"||f.name.toLowerCase().endsWith(".pdf"));
