@@ -472,8 +472,8 @@ function linesToMarkdown(lines,tableRuns,pageNo){
     if(!isCaption&&text.length<=140&&l.alphaRatio>.35&&(level>0||looksBoldHeading)){
       const lv=level||3;out.push("#".repeat(lv)+" "+text,"");continue;
     }
-    if(/^(?:[-*•○●◦])\s+/.test(text)){out.push("- "+text.replace(/^(?:[-*•○●◦])\s+/,""),"");continue}
-    if(/^(?:\d+[.)]|\(\d+\)|[a-z][.)]|\([a-z]\))\s+/i.test(text)){out.push(text,"");continue}
+    const item=listMarker(text);
+    if(item){out.push((/^[-*+•‣▪◦–—]$/.test(item.marker)?"- ":item.marker+" ")+item.content,"");continue}
     if(l.mono){out.push("```",text,"```","");continue}
     if(isCaption){out.push("*"+text+"*","");continue}
     if(/https?:\/\/\S+/.test(text))text=text.replace(/(https?:\/\/\S+)/g,"<$1>");
