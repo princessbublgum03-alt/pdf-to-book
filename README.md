@@ -1,75 +1,60 @@
 <div align="center">
 
-# pdf-to-book
+# PDF to Book
 
-**A privacy-first, client-side web tool that converts PDF documents into clean, structured Markdown and formatted Word files — directly in your browser.**
+Turn PDFs into readable, structured books.
 
-**All processing happens locally on your device. No files are uploaded, no servers are involved, no AI services are required.**
+A private, browser-based converter for Markdown and Word.
 
-[Open the application](https://princessbublgum03-alt.github.io/pdf-to-book/)
+[**Open the app →**](https://princessbublgum03-alt.github.io/pdf-to-book/)
 
-![Local](https://img.shields.io/badge/100%25_local-blue) ![No servers](https://img.shields.io/badge/no_servers-green) ![No AI](https://img.shields.io/badge/no_AI-green)
+<br />
+
+<sub>LOCAL PROCESSING · NO UPLOADS · NO ACCOUNT</sub>
 
 </div>
 
 ---
 
-## What Problem It Solves
+## Overview
 
-Extracting clean, readable text from PDFs is difficult because PDFs store positioned glyphs rather than document structure:
+PDF to Book reconstructs the structure hidden inside PDF pages — turning scattered text, columns, tables, and scanned content into documents that are easier to read, edit, and share.
 
-- **Broken reading order** — standard copy-paste scrambles multi-column layouts.
-- **Collapsed tables** — tabular data turns into flat, unreadable lines of text.
-- **Page noise** — running headers, footers, and page numbers repeat throughout the document.
-- **Fragmented paragraphs** — hard line wraps and hyphenated words split sentences mid-word.
-- **Privacy risks** — online converters require uploading private or sensitive files to remote servers.
-
-`pdf-to-book` solves these problems locally using deterministic spatial geometry heuristics — reconstructing columns, tables, headings, paragraphs, and a table of contents so reports, articles, and books become clean, editable documents.
+Everything runs in your browser. Your files stay on your device.
 
 ## Features
 
-### Privacy
+- **Smart text extraction** — reading order, columns, paragraphs, and headings.
+- **OCR for scans** — recognize scanned pages in English and Russian.
+- **Table recovery** — detect bordered and borderless tables.
+- **Document cleanup** — remove recurring headers, footers, and page numbers.
+- **Structured output** — generate a cover section and linked table of contents.
+- **Two export formats** — download Markdown or formatted DOCX.
+- **Batch processing** — convert multiple PDFs in one session.
+- **Adaptive interface** — responsive layout with light and dark themes.
 
-- **100% local processing** — every PDF is analyzed and exported entirely inside your browser; your documents never leave your device.
+## How to use
 
-### Extraction
+1. Open the [web app](https://princessbublgum03-alt.github.io/pdf-to-book/).
+2. Add one or more PDF files.
+3. Choose OCR settings if the documents contain scanned pages.
+4. Review the extracted content.
+5. Export as **Markdown** or **DOCX**.
 
-- **Batch PDF support** — drag and drop or select multiple PDF files at once, with real-time progress tracking and session statistics (documents, pages, processing time, and detected tables).
-- **Automatic page and document classification** — identifies documents and individual pages as *Text*, *Table*, *Scan*, or *Mixed*.
-- **Built-in OCR for scanned pages** — recognizes image-only pages in the browser using Tesseract.js 7 and fast language data. Russian and English are supported, with a language selector and an on/off switch.
-- **Low-memory mobile processing** — keeps only sampled text content in memory, processes one page at a time, limits OCR raster dimensions on phones, and releases temporary canvases after recognition.
-- **Adaptive experience** — skips OCR engine loading for text-based PDFs, uses a smaller OCR pixel budget on mobile/low-memory devices, and respects reduced-motion preferences.
-- **Multi-column reading order (XY-Cut)** — groups glyph coordinates into lines and segments columns spatially to preserve natural reading flow.
-- **Table extraction** — recognizes both borderless tables (via horizontal whitespace gaps) and ruled tables (via PDF vector paths) and formats them as clean Markdown tables.
+## Privacy
 
-### Cleanup
+Processing happens locally in your browser. PDF files are not uploaded to a remote server, and no account is required.
 
-- Removes repeating running headers, footers, and standalone page numbers.
-- Rejoins hyphenated line breaks and merges wrapped lines into proper paragraphs.
-- Detects heading hierarchy from font size, weight, and chapter/section patterns.
-- Generates a cover section and a clickable table of contents with heading anchors.
+## Notes
 
-### Export and Interface
-
-- **Source and rendered preview** — switch between raw Markdown and formatted preview, or load a built-in demo document to test the workflow immediately.
-- **Copy Markdown to clipboard** in one click.
-- **Download clean `.md` files.**
-- **Export styled `.docx` files** — complete with headings, chapter page breaks, formatted tables, code blocks, quotes, lists, headers, and numbered footers.
-- **Light and dark mode** — responsive layout with persistent theme switching.
-- **OCR controls** — enable or disable recognition and choose Russian, English, or both.
-
-## Limitations
-
-OCR runs locally in the browser and can take longer on high-resolution or large scanned PDFs. Recognition quality depends on scan clarity and selected languages. OCR is applied to pages without an extractable text layer; the original PDF is never uploaded.
-
-## Links
-
-- Application: [https://princessbublgum03-alt.github.io/pdf-to-book/](https://princessbublgum03-alt.github.io/pdf-to-book/)
+OCR accuracy depends on scan quality and the selected languages. Large or high-resolution scans may take longer to process.
 
 ---
 
 <div align="center">
 
-**[pdf-to-book](https://princessbublgum03-alt.github.io/pdf-to-book/)**
+[**Launch PDF to Book →**](https://princessbublgum03-alt.github.io/pdf-to-book/)
+
+<sub>Made for turning pages into something readable.</sub>
 
 </div>
