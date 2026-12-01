@@ -78,3 +78,12 @@ test('paragraph reconstruction separates vertical gaps and indented paragraph st
   assert.match(html, /if\(continuesParagraph\(prevLine,l\)\)/);
   assert.doesNotMatch(html, /const paragraphBreak=verticalGap>/);
 });
+
+test('semantic text classification covers multilingual captions and list markers', async () => {
+  const html = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /function isCaptionText\(text\)/);
+  assert.match(html, /рис\\(\\?:унок\\?\\)/);
+  assert.match(html, /function listMarker\(text\)/);
+  assert.match(html, /const item=listMarker\(text\)/);
+  assert.match(html, /text.length<=140&&l.alphaRatio>\.35/);
+});
