@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { buildStaticSite } from './scripts/build.mjs';
 
-test('buildStaticSite generates dist/index.html, 404.html, and .nojekyll', async () => {
+test('buildStaticSite generates themed dist/index.html, 404.html, and .nojekyll', async () => {
   const tempOut = await fs.mkdtemp(path.join(os.tmpdir(), 'pdf-to-book-dist-'));
   try {
     const result = await buildStaticSite({ outDir: tempOut });
@@ -19,6 +19,8 @@ test('buildStaticSite generates dist/index.html, 404.html, and .nojekyll', async
     ]);
 
     assert.match(indexHtml, /PDF to Book · Lightweight PDF Studio/);
+    assert.match(indexHtml, /gothic-wonderland-theme/);
+    assert.match(indexHtml, /Gothic Wonderland/);
     assert.equal(notFoundHtml, indexHtml);
     assert.equal(noJekyll, '');
   } finally {
