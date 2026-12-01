@@ -69,3 +69,12 @@ test('reading order keeps independently detected columns separate when one regio
   assert.match(html, /return regions\.flatMap\(region=>\[\.\.\.region\]/);
   assert.doesNotMatch(html, /const all=regions\.flat\(\),tabular=/);
 });
+
+test('paragraph reconstruction separates vertical gaps and indented paragraph starts', async () => {
+  const html = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /function continuesParagraph\(prev,line\)/);
+  assert.match(html, /verticalGap>Math\.max\(lineHeight\*\.72,9\)/);
+  assert.match(html, /indentShift>Math\.max\(line\.fontSize\*1\.15,7\)/);
+  assert.match(html, /if\(continuesParagraph\(prevLine,l\)\)/);
+  assert.doesNotMatch(html, /const paragraphBreak=verticalGap>/);
+});
