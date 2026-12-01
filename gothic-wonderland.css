@@ -1,0 +1,86 @@
+/* Gothic Wonderland visual layer — progressive enhancement over the existing UI. */
+:root{
+  color-scheme:dark;
+  --bg:#100e12;--panel:#1a161b;--panel2:#211b22;--panel3:#2c2229;
+  --text:#eee4d4;--muted:#b0a293;--subtle:#83766d;--line:rgba(207,174,126,.18);
+  --line2:rgba(207,174,126,.34);--accent:#9daec0;--accent2:#7b2939;
+  --green:#9da987;--yellow:#c9a76e;--red:#bd6670;--blue:#8ea7b8;
+  --shadow:0 24px 70px rgba(0,0,0,.48);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  --sans:Georgia,"Times New Roman",serif;
+}
+html,body{background-color:var(--bg)}
+body{
+  background-image:radial-gradient(ellipse at 50% -18%,rgba(116,40,56,.24),transparent 58%),
+    radial-gradient(ellipse at 100% 55%,rgba(82,102,121,.10),transparent 42%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px);
+}
+.app{max-width:1500px;padding-top:30px}
+.topbar{padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.logo{border-radius:4px;border-color:#94734f;background:linear-gradient(145deg,#39242b,#171318);color:#d5b987;font-family:Georgia,serif;font-size:17px}
+.brand-title{font-family:Georgia,serif;letter-spacing:.13em;text-transform:uppercase;color:#e3d1b3}
+.brand-sub,.eyebrow,.hero-meta,.panel-kicker,.stat-label,.local-pill,.footer,.file-pages,.file-size,.page-num,.page-status{font-family:var(--mono);letter-spacing:.08em}
+.local-pill{border-radius:2px;border-color:var(--line2);color:#c1b19b}
+.local-pill i{background:#9da987;box-shadow:0 0 10px rgba(157,169,135,.6)}
+h1,.rendered h1,.rendered h2,.rendered h3,.rendered h4{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+h1{color:#ead9bd;text-shadow:0 2px 22px rgba(154,93,76,.17)}
+.eyebrow{color:#c29a6c}
+.hero p{font-family:Georgia,serif;font-size:15px;color:#b9aa9b}
+.hero-meta{color:#9e8d7b}
+.dropzone{
+  border:1px dashed rgba(194,154,108,.55);border-radius:3px;min-height:205px;
+  background:linear-gradient(135deg,rgba(123,41,57,.16),transparent 52%),rgba(28,22,27,.88);
+  box-shadow:inset 0 0 55px rgba(0,0,0,.22),var(--shadow)
+}
+.dropzone:before{content:"";position:absolute;inset:9px;border:1px solid rgba(194,154,108,.12);pointer-events:none}
+.dropzone.dragover{border-color:#d6b17c;background:linear-gradient(135deg,rgba(123,41,57,.27),transparent 58%),var(--panel2)}
+.upload-icon{border-radius:50%;border-color:#9c7854;background:#21191e;color:#d9b986}
+.drop-title{font-family:Georgia,serif;font-size:17px;color:#ead9bd}
+.drop-sub{font-family:Georgia,serif;font-size:13px;color:#b9aa9b}
+.btn,.icon-btn{border-radius:3px;border-color:var(--line2);background:linear-gradient(180deg,#2b2228,#1b171c);font-family:Georgia,serif;letter-spacing:.02em}
+.btn.primary{background:linear-gradient(180deg,#873849,#642331);border-color:#a66a60;color:#f6e8d4;box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.22)}
+.btn:hover,.icon-btn:hover{border-color:#c29a6c;background:#35262b}
+.ocr-settings,.stat,.panel{border-radius:3px;border-color:var(--line);background:linear-gradient(145deg,rgba(39,30,36,.97),rgba(24,20,25,.98));box-shadow:0 12px 35px rgba(0,0,0,.16)}
+.ocr-settings{background:linear-gradient(100deg,rgba(123,41,57,.17),transparent 72%),var(--panel)}
+.stat{border-top:1px solid rgba(194,154,108,.28)}
+.stat-value{font-family:Georgia,serif;color:#e2c99e;font-size:24px}
+.stat-label{color:#b09a80}
+.panel-head,.result-toolbar{border-color:var(--line)}
+.panel-title{font-family:Georgia,serif;font-size:14px;color:#e4d3b8}
+.file-card{border-color:var(--line)}
+.file-card.active{background:linear-gradient(90deg,rgba(123,41,57,.23),transparent),var(--panel3);box-shadow:inset 3px 0 #a85b60}
+.pdf-icon{border-radius:2px;color:#d07c78}
+.badge{border-radius:2px;letter-spacing:.04em}
+.tabs{border-radius:3px;background:#171318}
+.tab{font-family:Georgia,serif}
+.tab.active{background:#3a2930;color:#f0dfc4}
+.preview-area{background:linear-gradient(rgba(25,21,24,.94),rgba(25,21,24,.94)),repeating-linear-gradient(0deg,transparent 0 27px,rgba(205,176,139,.025) 27px 28px)}
+.markdown-source{color:#d9cdbb}
+.rendered{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.85;color:#e8ddcc}
+.rendered h1,.rendered h2,.rendered h3,.rendered h4{color:#e5cda8;border-bottom:1px solid rgba(194,154,108,.16);padding-bottom:.24em}
+.rendered h1{font-size:32px}.rendered h2{font-size:25px}.rendered h3{font-size:20px}
+.rendered th{background:#30242a;color:#e2c99e}
+.rendered th,.rendered td{border-color:rgba(194,154,108,.25)}
+.rendered code{background:#30252b;color:#d7b887}
+.rendered pre{background:#171318;border-color:var(--line)}
+.rendered blockquote{border-color:#9e5863;color:#b9aa9b}
+.rendered a{color:#a9bdca}
+.progress-wrap{background:#352b30}
+.progress-bar{background:linear-gradient(90deg,#7b2939,#c4a16e)}
+.spinner{border-top-color:#c4a16e}
+.toast{border:1px solid #b68b5c;border-radius:3px}
+.footer{border-top:1px solid var(--line);padding-top:15px;color:#9c8b79}
+:root[data-theme="light"]{
+  color-scheme:light;--bg:#e9e1d5;--panel:#f6efe4;--panel2:#eee5d8;--panel3:#e5d8c8;
+  --text:#2b2224;--muted:#65565a;--subtle:#8b7971;--line:rgba(77,47,43,.16);
+  --line2:rgba(77,47,43,.28);--accent:#536d80;--accent2:#793344;
+  --green:#536c50;--yellow:#94703a;--red:#a64d57;--blue:#536f84;--shadow:0 18px 50px rgba(60,40,35,.12)
+}
+:root[data-theme="light"] body{background-image:radial-gradient(ellipse at 50% -18%,rgba(123,41,57,.12),transparent 58%),repeating-linear-gradient(90deg,rgba(80,48,38,.018) 0 1px,transparent 1px 5px)}
+:root[data-theme="light"] h1,:root[data-theme="light"] .drop-title,:root[data-theme="light"] .panel-title{color:#442a30}
+:root[data-theme="light"] .dropzone{background:linear-gradient(135deg,rgba(123,41,57,.08),transparent 52%),#f7f0e5}
+:root[data-theme="light"] .preview-area{background:#f5eee3}
+:root[data-theme="light"] .rendered{color:#34282a}
+@media(max-width:850px){.app{padding-top:20px}.topbar{margin-bottom:27px}}
+@media(max-width:520px){.app{padding-top:14px}.hero p{font-size:14px}.rendered{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
