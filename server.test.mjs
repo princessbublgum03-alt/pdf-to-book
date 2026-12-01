@@ -13,7 +13,7 @@ function startTestServer() {
   });
 }
 
-test('GET / serves index.html with 200 status and app title', async () => {
+test('GET / serves themed index.html with 200 status and app title', async () => {
   const { server, baseUrl } = await startTestServer();
   try {
     const res = await fetch(`${baseUrl}/`);
@@ -21,6 +21,8 @@ test('GET / serves index.html with 200 status and app title', async () => {
     assert.match(res.headers.get('content-type') || '', /text\/html/);
     const html = await res.text();
     assert.match(html, /PDF to Book · Lightweight PDF Studio/);
+    assert.match(html, /gothic-wonderland-theme/);
+    assert.match(html, /Gothic Wonderland/);
   } finally {
     server.close();
   }
