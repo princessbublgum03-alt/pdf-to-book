@@ -1,10 +1,12 @@
 import express from 'express';
 import path from 'node:path';
+import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const INDEX_HTML = path.join(__dirname, 'index.html');
+const THEME_CSS = path.join(__dirname, 'gothic-wonderland.css');
 
 export function createApp() {
   const app = express();
@@ -14,8 +16,12 @@ export function createApp() {
     res.status(204).end();
   });
 
-  app.get(['/', '/index.html'], (_req, res) => {
-    res.sendFile(INDEX_HTML);
+  app.get(['/', '/index.html'], async (_req, res) => {
+    const [html, theme] = await Promise.all([
+      fs.readFile(INDEX_HTML, 'utf8'),
+      fs.readFile(THEME_CSS, 'utf8'),
+    ]);
+    res.type('html').send(html.replace('</head>', `<style id="gothic-wonderland-theme">\n${theme}\n</style>\n</head>`));
   });
 
   app.use((_req, res) => {
