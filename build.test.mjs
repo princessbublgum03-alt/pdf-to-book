@@ -48,3 +48,10 @@ test('mobile processing keeps PDF operator lists out of the sample cache and cap
   assert.match(html, /await pdf\.destroy\(\)/);
   assert.match(html, /prefers-reduced-motion:reduce/);
 });
+
+test('book cleanup only removes standalone numbers at page edges', async () => {
+  const html = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /const isEdgePageNumber=\(lines,index\)=>/);
+  assert.match(html, /if\(isEdgePageNumber\(lines,i\)\)continue/);
+  assert.doesNotMatch(html, /if\(\/\^\\d\{1,4\}\$\/\.test\(t\)\)continue/);
+});
