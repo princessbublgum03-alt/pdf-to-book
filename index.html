@@ -338,12 +338,12 @@ function xyCut(lines,depth=0){
 function flattenRegion(tree,out=[]){if(tree.kind==="leaf"){out.push(tree.lines);return out}tree.children.forEach(c=>flattenRegion(c,out));return out}
 function readingOrder(lines){
   const tree=xyCut(lines),regions=flattenRegion(tree);
-  if(regions.length<=1)return lines.sort((a,b)=>a.cy-b.cy||a.x-b.x);
-  const all=regions.flat(),tabular=detectBorderlessRuns(all).length>0;
-  if(tabular){
-    return [...all].sort((a,b)=>a.cy-b.cy||a.x-b.x);
-  }
-  return regions.flatMap(region=>region.sort((a,b)=>a.cy-b.cy||a.x-b.x));
+  if(regions.length<=1)return [...lines].sort((a,b)=>a.cy-b.cy||a.x-b.x);
+  return regions.flatMap(region=>{
+    const ordered=[...region].sort((a,b)=>a.cy-b.cy||a.x-b.x);
+    const containsTable=detectBorderlessRuns(ordered).length>0;
+    return containsTable?ordered:ordered;
+  });
 }
 function gapCells(line){
   const its=[...line.items].sort((a,b)=>a.x-b.x);if(its.length<2)return [line.text];
