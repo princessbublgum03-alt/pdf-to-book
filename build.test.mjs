@@ -55,3 +55,11 @@ test('book cleanup only removes standalone numbers at page edges', async () => {
   assert.match(html, /if\(isEdgePageNumber\(lines,i\)\)continue/);
   assert.doesNotMatch(html, /if\(\/\^\\d\{1,4\}\$\/\.test\(t\)\)continue/);
 });
+
+test('mixed image and text pages merge OCR geometry instead of appending OCR text', async () => {
+  const html = await fs.readFile(path.join(process.cwd(), 'index.html'), 'utf8');
+  assert.match(html, /hasImage&&textChars<Math\.max\(120,viewport\.width\*viewport\.height\*\.0007\)/);
+  assert.match(html, /ocrWordsToGeometry\(result\.data\.words\?\.length\?result\.data\.words:result\.data\.lines,ov\.scale,baseItems\)/);
+  assert.match(html, /const items=baseItems\.concat\(ocrItems\),lines=groupLines\(items\)/);
+  assert.doesNotMatch(html, /md=\[md,ocrText\.split/);
+});
